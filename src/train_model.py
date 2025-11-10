@@ -5,7 +5,7 @@ from sklearn.metrics import accuracy_score
 import pickle
 import sys
 
-# --- NEW: Import additional classifiers for comparison ---
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -64,9 +64,9 @@ def train_model():
     print(f"Training samples: {len(X_train)}")
     print(f"Testing samples: {len(X_test)}")
 
-    # --- 6. NEW: Define Models for Comparison ---
+    # --- 6. Define Models for Comparison ---
     
-    # This is the model we will save and use for our app
+ 
     rf_model = RandomForestClassifier(n_estimators=100, max_depth=30, random_state=42)
 
     # Dictionary of all models to test
@@ -80,7 +80,7 @@ def train_model():
     
     print("\n--- Training and Evaluating Models ---")
     
-    # Loop through each model, train it, and print its accuracy
+   
     for name, model in models_to_test.items():
         print(f"Training {name}...")
         try:
@@ -94,7 +94,7 @@ def train_model():
     print("--------------------------------------")
     
     # --- 7. Save the CHOSEN Model ---
-    # We are *only* saving the Random Forest model, so app.py is not affected.
+  
     print("Saving the final 'Random Forest' model to 'random_forest_model.pkl'...")
     with open('../models/random_forest_model.pkl', 'wb') as f:
         pickle.dump(rf_model, f)

@@ -6,7 +6,7 @@ import shap
 def run_test_with_xai():
     # --- 1. Load Models and Data ---
     try:
-        # NOTE: I've updated your paths to use '../models/' as in your example
+       
         with open('../models/random_forest_model.pkl', 'rb') as f:
             model = pickle.load(f)
         
@@ -32,7 +32,7 @@ def run_test_with_xai():
     print("SHAP explainer initialized.")
 
     # --- 3. Hardcoded Symptoms ---
-    # User's input list
+    
     test_symptoms = ['itching', 'chills', 'nodal_skin_eruptions', 'dischromic _patches']
 
     print(f"\nTesting model with hardcoded symptoms:")
@@ -41,7 +41,7 @@ def run_test_with_xai():
     # --- 4. Preprocess Input ---
     input_vector = np.zeros(len(symptom_columns))
     
-    # This (user_symptoms_set) is what the model actually "sees"
+    
     user_symptoms_set_for_logic = set() 
     
     for symptom in test_symptoms:
@@ -50,13 +50,13 @@ def run_test_with_xai():
             index = symptom_columns.index(symptom_clean)
             input_vector[index] = 1
             print(f"  ✓ Found symptom: '{symptom_clean}' (at index {index})")
-            user_symptoms_set_for_logic.add(symptom_clean) # Add the cleaned/found symptom
+            user_symptoms_set_for_logic.add(symptom_clean)
         else:
             print(f"  ! Warning: Symptom '{symptom_clean}' not in model's vocabulary. Skipping.")
             
     input_vector = input_vector.reshape(1, -1) # Reshape for model
 
-    # --- 5. Make Prediction (Same as before) ---
+    # --- 5. Make Prediction ---
     prediction_numeric = model.predict(input_vector)
     predicted_class_index = prediction_numeric[0]
     prediction_name = le.inverse_transform([predicted_class_index])
@@ -66,7 +66,7 @@ def run_test_with_xai():
     print(f"Predicted Disease: {disease}")
     print("------------------------")
 
-    # --- 6. XAI Explanation (WITH NEW SPLIT LOGIC) ---
+    # --- 6. XAI Explanation ---
     print("\n--- XAI Explanation (SHAP Values) ---")
     print(f"Showing contributions for the prediction: '{disease}'\n")
 
@@ -89,12 +89,12 @@ def run_test_with_xai():
     # 4. Sort by the *absolute* impact (most important first)
     contributions.sort(key=lambda x: abs(x['value']), reverse=True)
 
-    # 5. Print the results (NEW SPLIT PRINTING)
+    # 5. Print the results
     print("Base value (average prediction score across all training data):")
-    # explainer.expected_value is an array (one value per class)
+    
     print(f"  {explainer.expected_value[predicted_class_index]:.4f}\n")
     
-    # --- NEW: Splitting logic ---
+ 
     top_contributions = contributions[:10] # Get just the top 10
     
     present_contributions = []
@@ -107,7 +107,6 @@ def run_test_with_xai():
         else:
             absent_contributions.append(item)
 
-    # --- NEW: Printing the split lists ---
     
     if present_contributions:
         print("Contributions from PRESENT symptoms (user input):")
@@ -121,7 +120,7 @@ def run_test_with_xai():
             
     print("---------------------------------")
     
-    # --- 7. Confidence (Same as before) ---
+    # --- 7. Confidence ---
     probabilities = model.predict_proba(input_vector)[0]
     confidence = probabilities[predicted_class_index]
     
