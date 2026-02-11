@@ -33,7 +33,7 @@ def run_test_with_xai():
 
     # --- 3. Hardcoded Symptoms ---
     
-    test_symptoms = ['itching', 'chills', 'nodal_skin_eruptions', 'dischromic _patches']
+    test_symptoms = ['nausea', 'chills', 'back_pain', 'fatigue', 'headache']
 
     print(f"\nTesting model with hardcoded symptoms:")
     print(f"  {test_symptoms}")
